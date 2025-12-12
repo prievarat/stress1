@@ -1,932 +1,622 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Stress Check (Beginner English)</title>
-  <style>
-    :root{
-      --bg1:#fbf7f2;
-      --bg2:#f3f7ff;
-      --card:#ffffffcc;
-      --ink:#1f2937;
-      --muted:#6b7280;
-      --brand:#2563eb;
-      --brand2:#10b981;
-      --warn:#f59e0b;
-      --danger:#ef4444;
-      --border:#e5e7eb;
-      --shadow: 0 10px 30px rgba(31,41,55,.10);
-      --radius: 18px;
-      --focus: 0 0 0 3px rgba(37,99,235,.25);
-      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family:var(--font);
-      color:var(--ink);
-      background: radial-gradient(1200px 700px at 10% 10%, var(--bg2), transparent 55%),
-                  radial-gradient(1200px 700px at 90% 20%, #fff3e8, transparent 55%),
-                  linear-gradient(135deg, var(--bg1), #f9fafb 45%, #f2fbf8);
-      min-height:100vh;
-    }
-    .wrap{
-      max-width:980px;
-      margin:0 auto;
-      padding:28px 18px 44px;
-    }
-    header{
-      display:flex;
-      gap:14px;
-      align-items:flex-start;
-      justify-content:space-between;
-      margin-bottom:16px;
-    }
-    .title{
-      display:flex;
-      flex-direction:column;
-      gap:6px;
-    }
-    h1{
-      font-size: clamp(22px, 3vw, 32px);
-      margin:0;
-      letter-spacing:-0.02em;
-    }
-    .subtitle{
-      margin:0;
-      color:var(--muted);
-      font-size:14px;
-      line-height:1.4;
-      max-width:70ch;
-    }
-    .top-controls{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      align-items:center;
-      justify-content:flex-end;
-    }
-    .pill{
-      display:flex;
-      gap:10px;
-      align-items:center;
-      padding:10px 12px;
-      border:1px solid var(--border);
-      background:#fff;
-      border-radius:999px;
-      box-shadow: 0 2px 10px rgba(31,41,55,.06);
-      user-select:none;
-    }
-    .pill label{
-      font-size:13px;
-      color:var(--muted);
-    }
-    .switch{
-      position:relative;
-      width:46px;
-      height:26px;
-      border-radius:999px;
-      background:#e5e7eb;
-      cursor:pointer;
-      border:1px solid #d1d5db;
-      transition:.2s ease;
-      flex:0 0 auto;
-    }
-    .switch::after{
-      content:"";
-      position:absolute;
-      top:3px; left:3px;
-      width:20px; height:20px;
-      border-radius:50%;
-      background:#fff;
-      box-shadow: 0 3px 10px rgba(0,0,0,.12);
-      transition:.2s ease;
-    }
-    .switch.on{
-      background: rgba(16,185,129,.25);
-      border-color: rgba(16,185,129,.45);
-    }
-    .switch.on::after{ left:23px; }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How Stressed Are You? (Beginner English)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ===== Design tokens (from your brief) ===== */
+    --primary-300:#F9C97A; --primary-500:#F4A329; --primary-700:#B45309;
+    --secondary-300:#7EDAD6; --secondary-500:#2BB6B4; --secondary-700:#0F766E;
+    --accent-300:#F49DB8; --accent-500:#E8467B; --accent-700:#A61E4D;
 
-    .grid{
-      display:grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap:14px;
-      align-items:start;
-    }
-    @media (max-width: 880px){
-      .grid{ grid-template-columns:1fr; }
-    }
-    .card{
-      background:var(--card);
-      border:1px solid rgba(229,231,235,.8);
-      border-radius:var(--radius);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-    }
-    .card .pad{ padding:18px; }
-    .card h2{
-      margin:0 0 10px;
-      font-size:18px;
-      letter-spacing:-0.01em;
-    }
-    .muted{ color:var(--muted); }
-    .fine{
-      font-size:12.5px;
-      color:var(--muted);
-      line-height:1.45;
-    }
+    --bg:#FFF7F2; --surface:#FFFFFF; --surface-alt:#F5F7FA; --border:#E6E9EF;
+    --text:#1F2937; --text-2:#4B5563; --text-muted:#6B7280; --text-inverse:#FFFFFF;
 
-    .btn{
-      appearance:none;
-      border:1px solid var(--border);
-      background:#fff;
-      color:var(--ink);
-      padding:11px 12px;
-      border-radius:14px;
-      cursor:pointer;
-      font-weight:600;
-      font-size:14px;
-      transition:.15s ease;
-      text-align:left;
-    }
-    .btn:hover{ transform: translateY(-1px); box-shadow: 0 8px 18px rgba(31,41,55,.10); }
-    .btn:active{ transform: translateY(0px); box-shadow:none; }
-    .btn:focus{ outline:none; box-shadow: var(--focus); }
-    .btn.primary{
-      background: linear-gradient(135deg, rgba(37,99,235,.95), rgba(37,99,235,.75));
-      border-color: rgba(37,99,235,.35);
-      color:#fff;
-    }
-    .btn.ghost{
-      background:transparent;
-    }
-    .btn.small{ padding:9px 10px; font-size:13px; border-radius:12px; }
-    .btn.row{
-      width:100%;
-      display:flex;
-      justify-content:space-between;
-      gap:10px;
-      align-items:center;
-    }
-    .btn .tag{
-      font-size:12px;
-      color:var(--muted);
-      font-weight:700;
-      border:1px solid var(--border);
-      padding:3px 8px;
-      border-radius:999px;
-      background:#fff;
-      white-space:nowrap;
-    }
-    .btn.primary .tag{ color:#eef2ff; border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.15); }
+    --success:#2F9E44; --warning:#F59F00; --error:#D92D20; --info:#2563EB;
+    --success-50:#ECFDF3; --warning-50:#FFFAE5; --error-50:#FEF2F2; --info-50:#EFF6FF;
 
-    .row{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      align-items:center;
-    }
+    --card-shadow: 0 4px 14px rgba(17,24,39,0.08);
+    --radius-card:16px; --radius-pill:9999px;
+    --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
+    --focus-ring: 2px solid var(--secondary-500);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:16px/1.45 "Inter","Nunito",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  }
+  h1{font-size:32px;margin:0 0 var(--space-2);font-weight:600;letter-spacing:.2px}
+  h2{font-size:22px;margin:0 0 var(--space-2);font-weight:600}
+  .wrap{max-width:980px;margin:0 auto;padding:var(--space-4)}
+  .muted{color:var(--text-muted)}
+  .small{font-size:12px}
+  .center{text-align:center}
+  .between{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+  .row{display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap}
+  .grid{display:grid;gap:var(--space-2)}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width: 860px){ .grid-2{grid-template-columns:1fr} }
 
-    .progress{
-      height:10px;
-      width:100%;
-      background: rgba(229,231,235,.8);
-      border-radius:999px;
-      overflow:hidden;
-      border:1px solid rgba(209,213,219,.7);
-      margin-top:10px;
-    }
-    .progress > div{
-      height:100%;
-      width:0%;
-      background: linear-gradient(90deg, rgba(16,185,129,.9), rgba(37,99,235,.85));
-      border-radius:999px;
-      transition: width .2s ease;
-    }
+  .panel{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:var(--space-4);box-shadow:var(--card-shadow)}
+  .panel.active{display:block; animation: fadeIn .28s ease}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:translateY(0)}}
 
-    .qa{
-      display:flex;
-      flex-direction:column;
-      gap:10px;
-      margin-top:12px;
-    }
-    .qtext{
-      font-size:18px;
-      font-weight:800;
-      letter-spacing:-0.01em;
-      line-height:1.25;
-      margin:6px 0 0;
-    }
-    .qmeta{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:10px;
-      flex-wrap:wrap;
-      margin-top:4px;
-      color:var(--muted);
-      font-size:13px;
-    }
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;min-height:56px}
+  .card:hover{box-shadow:var(--card-shadow);transform:translateY(-1px);transition:transform .08s ease, box-shadow .18s ease}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--surface);color:var(--text-2);font-size:13px}
+  .pill strong{color:var(--primary-700)}
+  .btn{
+    cursor:pointer; user-select:none; font-weight:600;
+    background:var(--surface); color:var(--text);
+    border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:14px;
+    transition:box-shadow .18s ease,border-color .18s ease, background .18s ease, color .18s ease, transform .08s ease;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .btn:hover{box-shadow:var(--card-shadow); transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn:focus{outline:var(--focus-ring); outline-offset:2px}
+  .btn.primary{background:var(--primary-700);color:var(--text-inverse);border-color:transparent}
+  .btn.primary:hover{filter:brightness(.96)}
+  .btn.ghost{background:transparent;color:var(--primary-700);border-color:var(--primary-300)}
+  .btn.ghost:hover{background:rgba(244,163,41,.12)}
+  .btn.ok{background:var(--success);color:var(--text-inverse);border-color:transparent}
+  .btn.warn{background:var(--warning);color:var(--text-inverse);border-color:transparent}
 
-    .answers{
-      display:grid;
-      grid-template-columns:1fr;
-      gap:10px;
-      margin-top:12px;
-    }
+  .bar{height:8px;background:var(--border);border-radius:var(--radius-pill);overflow:hidden}
+  .bar > div{height:100%;width:0%;background:var(--primary-500);transition:width .25s ease}
 
-    .side-list{
-      display:flex;
-      flex-direction:column;
-      gap:10px;
-      margin-top:10px;
-    }
-    .chip{
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap:10px;
-      padding:12px 12px;
-      border:1px solid rgba(229,231,235,.9);
-      background:#fff;
-      border-radius:14px;
-    }
-    .chip strong{ font-size:13px; }
-    .chip .tiny{ font-size:12px; color:var(--muted); line-height:1.35; }
+  .q-card{display:grid;gap:10px}
+  .q-text{font-size:18px;font-weight:600;color:var(--text)}
+  .options{display:flex;gap:8px;flex-wrap:wrap}
+  .opt{
+    border:1px solid var(--border); background:var(--surface-alt); color:var(--text-2);
+    border-radius:999px; padding:8px 12px; cursor:pointer; font-weight:600; font-size:13px;
+    transition:box-shadow .18s ease, background .18s ease, transform .08s ease, border-color .18s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .opt:hover{box-shadow:var(--card-shadow); transform:translateY(-1px)}
+  .opt input{accent-color: var(--secondary-500)}
+  .opt.selected{background:rgba(126,218,214,.20); border-color: var(--secondary-500); color: var(--secondary-700)}
+  .err{display:none;background:var(--error-50);color:#7F1D1D;border:1px solid var(--error);border-radius:12px;padding:10px;margin:var(--space-3) 0}
 
-    .level{
-      display:flex;
-      gap:10px;
-      align-items:center;
-      padding:12px;
-      border-radius:14px;
-      border:1px solid rgba(229,231,235,.9);
-      background:#fff;
-      margin-top:12px;
-    }
-    .dot{
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      flex:0 0 auto;
-      background: var(--brand);
-    }
-    .dot.low{ background: var(--brand2); }
-    .dot.mid{ background: var(--warn); }
-    .dot.high{ background: var(--danger); }
+  /* Hover-only Hungarian help (tooltips) */
+  .hl{
+    border-bottom:2px dotted rgba(43,182,180,.55);
+    cursor:help;
+    position:relative;
+    white-space:nowrap;
+  }
+  .hl:hover::after{
+    content: attr(data-hu);
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom: calc(100% + 10px);
+    background: var(--text);
+    color: var(--text-inverse);
+    padding:8px 10px;
+    border-radius:12px;
+    font-size:12px;
+    line-height:1.25;
+    max-width: 260px;
+    white-space:normal;
+    box-shadow: var(--card-shadow);
+    z-index:30;
+  }
+  .hl:hover::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom: calc(100% + 2px);
+    border:8px solid transparent;
+    border-top-color: var(--text);
+    z-index:30;
+  }
 
-    .section-title{
-      margin-top:16px;
-      margin-bottom:8px;
-      font-size:13px;
-      font-weight:900;
-      color:var(--muted);
-      letter-spacing:.06em;
-      text-transform:uppercase;
-    }
-    ul.clean{
-      margin:8px 0 0;
-      padding:0 0 0 18px;
-      color:var(--ink);
-    }
-    ul.clean li{
-      margin:8px 0;
-      line-height:1.35;
-    }
-    .prompt-box{
-      border:1px dashed rgba(37,99,235,.35);
-      background: rgba(37,99,235,.06);
-      border-radius:14px;
-      padding:12px 12px;
-      margin-top:10px;
-    }
-    .prompt-box .p{
-      font-size:16px;
-      font-weight:900;
-      line-height:1.2;
-      margin:0;
-    }
-    .prompt-box .hint{
-      margin:6px 0 0;
-      font-size:12.5px;
-      color:var(--muted);
-      line-height:1.35;
-    }
-
-    /* Hungarian help (inline gloss) */
-    .gloss{
-      display:inline-flex;
-      flex-direction:column;
-      gap:2px;
-      align-items:flex-start;
-    }
-    .gloss .hu{
-      display:none;
-      font-size:12px;
-      color: rgba(31,41,55,.75);
-      background: rgba(16,185,129,.08);
-      border:1px solid rgba(16,185,129,.20);
-      padding:2px 8px;
-      border-radius:999px;
-      line-height:1.1;
-      white-space:nowrap;
-    }
-    .help-on .gloss .hu{ display:inline-flex; }
-    .help-note{
-      font-size:12px;
-      color:var(--muted);
-      margin-top:8px;
-    }
-    .footer-actions{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      margin-top:14px;
-    }
-
-    .kbd{
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      font-size:12px;
-      padding:2px 6px;
-      border:1px solid var(--border);
-      border-bottom-width:2px;
-      border-radius:8px;
-      background:#fff;
-      color:var(--muted);
-    }
-  </style>
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 10px; border-radius:999px;
+    background: var(--surface-alt); border:1px solid var(--border);
+    font-weight:600; font-size:13px; color:var(--text-2);
+  }
+  .chip button{
+    border:none; background:transparent; cursor:pointer;
+    font-weight:800; color:var(--text-muted);
+  }
+  .chip button:hover{color:var(--error)}
+  .tip-card{display:flex;flex-direction:column;gap:10px}
+  .tip-title{font-size:16px;font-weight:600}
+  .tip-meta{font-size:13px;color:var(--text-muted)}
+  .tip-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .kbd{
+    font-variant-numeric: tabular-nums;
+    font-weight:700;
+    padding:2px 8px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:var(--surface);
+  }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="title">
-        <h1>Stress Check</h1>
-        <p class="subtitle">
-          A simple classroom quiz for beginner English. It helps you talk about
-          <span class="gloss"><span>stress</span><span class="hu">stressz</span></span>
-          in everyday life — not medical advice.
-        </p>
-      </div>
-
-      <div class="top-controls">
-        <div class="pill" title="Show Hungarian help for key words">
-          <label>Hungarian word help</label>
-          <div id="helpSwitch" class="switch" role="switch" aria-checked="false" tabindex="0"></div>
-        </div>
-        <button id="resetBtnTop" class="btn small ghost" type="button">Reset</button>
-      </div>
-    </header>
-
-    <div class="grid">
-      <section class="card" aria-live="polite">
-        <div class="pad" id="main">
-          <!-- rendered -->
-        </div>
-      </section>
-
-      <aside class="card">
-        <div class="pad">
-          <h2>Classroom tips</h2>
-          <div class="fine">
-            Students can skip questions. Keep it light and respectful.
-            If someone feels really bad, they should talk to a trusted adult.
-          </div>
-
-          <div class="section-title">Quick speaking frames</div>
-          <div class="side-list" id="frames">
-            <!-- rendered -->
-          </div>
-
-          <div class="section-title">Controls</div>
-          <div class="row">
-            <button id="startBtnSide" class="btn small primary" type="button">Start</button>
-            <button id="randomPromptBtnSide" class="btn small" type="button">Random prompt</button>
-          </div>
-          <div class="help-note">
-            Tip: Ask students to use full sentences: “I feel stressed when I …”
-          </div>
-        </div>
-      </aside>
+<div class="wrap">
+  <div class="between" style="margin-bottom: var(--space-3);">
+    <div>
+      <h1>How <span class="hl" data-hu="stresszes">stressed</span> are you?</h1>
+      <div class="muted">Beginner English speaking starter • hover on dotted words for Hungarian help</div>
+    </div>
+    <div class="row">
+      <span class="pill">Mode: <strong id="modeLabel">Quiz</strong></span>
+      <span class="pill">Score: <strong id="scorePill">0</strong></span>
     </div>
   </div>
 
-  <script>
-    // ----------------------------
-    // Data
-    // ----------------------------
-    const GLOSSARY = {
-      stress: "stressz",
-      stressed: "stresszes",
-      relax: "ellazul",
-      tired: "fáradt",
-      sleep: "alvás",
-      exam: "dolgozat / vizsga",
-      homework: "házi feladat",
-      noise: "zaj",
-      worry: "aggódik",
-      busy: "elfoglalt",
-      break: "szünet",
-      breathe: "lélegzik",
-      walk: "séta",
-      water: "víz",
-      phone: "telefon",
-      time: "idő",
-      friends: "barátok",
-      talk: "beszél",
-      calm: "nyugodt",
-      headache: "fejfájás",
-      rush: "rohan"
-    };
+  <div class="err" id="err"></div>
 
-    const QUESTIONS = [
-      {
-        id: 1,
-        q: "How often do you feel stressed?",
-        answers: [
-          { t: "rarely", s: 0 },
-          { t: "sometimes", s: 1 },
-          { t: "often", s: 2 },
-          { t: "every day", s: 3 }
-        ]
-      },
-      {
-        id: 2,
-        q: "How many hours do you sleep on school nights?",
-        answers: [
-          { t: "8+ hours", s: 0 },
-          { t: "7 hours", s: 1 },
-          { t: "6 hours", s: 2 },
-          { t: "5 or less", s: 3 }
-        ]
-      },
-      {
-        id: 3,
-        q: "How busy are your afternoons?",
-        answers: [
-          { t: "not busy", s: 0 },
-          { t: "a little busy", s: 1 },
-          { t: "busy", s: 2 },
-          { t: "very busy", s: 3 }
-        ]
-      },
-      {
-        id: 4,
-        q: "How often do you rush in the morning?",
-        answers: [
-          { t: "never", s: 0 },
-          { t: "sometimes", s: 1 },
-          { t: "often", s: 2 },
-          { t: "almost always", s: 3 }
-        ]
-      },
-      {
-        id: 5,
-        q: "How much homework do you have?",
-        answers: [
-          { t: "a little", s: 0 },
-          { t: "some", s: 1 },
-          { t: "a lot", s: 2 },
-          { t: "too much", s: 3 }
-        ]
-      },
-      {
-        id: 6,
-        q: "How do you feel before an exam or test?",
-        answers: [
-          { t: "calm", s: 0 },
-          { t: "a bit worried", s: 1 },
-          { t: "worried", s: 2 },
-          { t: "very worried", s: 3 }
-        ]
-      },
-      {
-        id: 7,
-        q: "How often do you feel tired at school?",
-        answers: [
-          { t: "rarely", s: 0 },
-          { t: "sometimes", s: 1 },
-          { t: "often", s: 2 },
-          { t: "every lesson", s: 3 }
-        ]
-      },
-      {
-        id: 8,
-        q: "How noisy is your day (school / home)?",
-        answers: [
-          { t: "quiet", s: 0 },
-          { t: "sometimes noisy", s: 1 },
-          { t: "noisy", s: 2 },
-          { t: "very noisy", s: 3 }
-        ]
-      },
-      {
-        id: 9,
-        q: "How much time do you spend on your phone each day?",
-        answers: [
-          { t: "less than 1 hour", s: 0 },
-          { t: "1–2 hours", s: 1 },
-          { t: "3–4 hours", s: 2 },
-          { t: "5+ hours", s: 3 }
-        ]
-      },
-      {
-        id: 10,
-        q: "When you feel stressed, what do you do first?",
-        answers: [
-          { t: "I take a break", s: 0 },
-          { t: "I talk to a friend", s: 1 },
-          { t: "I scroll on my phone", s: 2 },
-          { t: "I keep working and worry", s: 3 }
-        ]
-      },
-      {
-        id: 11,
-        q: "How often do you drink water during the day?",
-        answers: [
-          { t: "often", s: 0 },
-          { t: "sometimes", s: 1 },
-          { t: "rarely", s: 2 },
-          { t: "almost never", s: 3 }
-        ]
-      },
-      {
-        id: 12,
-        q: "How often do you get headaches or stomach aches?",
-        answers: [
-          { t: "rarely", s: 0 },
-          { t: "sometimes", s: 1 },
-          { t: "often", s: 2 },
-          { t: "very often", s: 3 }
-        ]
-      }
-    ];
+  <!-- ===== QUIZ (ONLY) ===== -->
+  <section class="panel active" id="panel-quiz" aria-label="Quiz">
+    <div class="between" style="margin-bottom: var(--space-3);">
+      <div>
+        <h2>Quick <span class="hl" data-hu="teszt / gyors felmérés">test</span></h2>
+        <div class="muted">Choose one answer for each sentence.</div>
+      </div>
+      <div style="min-width: 220px">
+        <div class="muted small" style="margin-bottom:6px;">Progress</div>
+        <div class="bar" aria-hidden="true"><div id="progressFill"></div></div>
+      </div>
+    </div>
 
-    const SPEAKING_FRAMES = [
-      { en: "I feel stressed when I …", hu: "Stresszes vagyok, amikor …" },
-      { en: "My biggest stress is …", hu: "A legnagyobb stresszem …" },
-      { en: "One small thing that helps me is …", hu: "Egy kis dolog, ami segít: …" },
-      { en: "Today, I want to …", hu: "Ma szeretnék …" },
-      { en: "When I am stressed, I can …", hu: "Amikor stresszes vagyok, tudok …" }
-    ];
+    <div class="grid" id="quizList" style="margin-bottom: var(--space-4);"></div>
 
-    const RANDOM_PROMPTS = [
-      "Talk about a stressful day at school.",
-      "What makes you stressed: homework, exams, friends, time, noise?",
-      "What helps you relax: music, walking, talking, water, sleep?",
-      "Give one simple idea to help a friend who is stressed.",
-      "Say 3 things you can do in 2 minutes to feel calmer."
-    ];
+    <div class="between">
+      <button class="btn ghost" id="btnResetQuiz">Reset</button>
+      <button class="btn primary" id="btnFinish">Finish & see my result</button>
+    </div>
 
-    // ----------------------------
-    // State
-    // ----------------------------
-    const state = {
-      step: "welcome",     // welcome | quiz | results
-      i: 0,
-      score: 0,
-      answers: [],
-      helpHU: false,
-      lastRandomPrompt: null
-    };
+    <div class="muted small" style="margin-top: var(--space-3);">
+      Teacher note: this is a classroom speaking activity, not professional advice.
+    </div>
+  </section>
 
-    // ----------------------------
-    // Helpers
-    // ----------------------------
-    const $ = (sel) => document.querySelector(sel);
+  <!-- ===== RESULTS ===== -->
+  <section class="panel" id="panel-result" aria-label="Results">
+    <div class="card" style="padding: var(--space-5); text-align:center;">
+      <h2 style="color: var(--primary-700);">Your <span class="hl" data-hu="eredmény">result</span></h2>
+      <div class="muted" style="margin-bottom: var(--space-3);">Use it as a reason to talk in English.</div>
 
-    function esc(s){
-      return String(s)
-        .replaceAll("&","&amp;")
-        .replaceAll("<","&lt;")
-        .replaceAll(">","&gt;")
-        .replaceAll('"',"&quot;");
-    }
+      <div style="font-size: 44px; font-weight: 800; letter-spacing:.5px; margin: 6px 0;">
+        <span id="finalScore">0</span><span class="muted" style="font-size:18px; font-weight:600;"> / 30</span>
+      </div>
 
-    function gloss(word){
-      // Wrap a single word/phrase if we have a translation
-      const key = word.toLowerCase();
-      const hu = GLOSSARY[key];
-      if(!hu) return esc(word);
-      return `
-        <span class="gloss">
-          <span>${esc(word)}</span>
-          <span class="hu">${esc(hu)}</span>
-        </span>
-      `;
-    }
+      <div class="pill" style="margin: 8px auto 0; display:inline-flex;">
+        Level: <strong id="levelLabel">—</strong>
+      </div>
 
-    function glossInText(text){
-      // For short UI text: replace known glossary words (simple approach)
-      // We only replace whole-word matches for a small set.
-      let out = text;
-      const keys = Object.keys(GLOSSARY).sort((a,b)=>b.length-a.length);
-      keys.forEach(k=>{
-        const re = new RegExp(`\\b${k}\\b`, "gi");
-        out = out.replace(re, (m)=>gloss(m));
-      });
-      return out;
-    }
-
-    function setHelpHU(on){
-      state.helpHU = !!on;
-      document.body.classList.toggle("help-on", state.helpHU);
-      const sw = $("#helpSwitch");
-      sw.classList.toggle("on", state.helpHU);
-      sw.setAttribute("aria-checked", state.helpHU ? "true" : "false");
-    }
-
-    function resetAll(){
-      state.step = "welcome";
-      state.i = 0;
-      state.score = 0;
-      state.answers = [];
-      render();
-    }
-
-    function startQuiz(){
-      state.step = "quiz";
-      state.i = 0;
-      state.score = 0;
-      state.answers = [];
-      render();
-    }
-
-    function answerQuestion(answerIndex){
-      const q = QUESTIONS[state.i];
-      const a = q.answers[answerIndex];
-      state.answers.push({ qid: q.id, a: a.t, s: a.s });
-      state.score += a.s;
-
-      if(state.i < QUESTIONS.length - 1){
-        state.i += 1;
-        render();
-      } else {
-        state.step = "results";
-        render();
-      }
-    }
-
-    function skipQuestion(){
-      // Skipping adds no score.
-      const q = QUESTIONS[state.i];
-      state.answers.push({ qid: q.id, a: "(skipped)", s: 0 });
-      if(state.i < QUESTIONS.length - 1){
-        state.i += 1;
-        render();
-      } else {
-        state.step = "results";
-        render();
-      }
-    }
-
-    function levelFromScore(score){
-      // Max score = 36 (12 * 3)
-      if(score <= 12) return { key:"low",  title:"Low stress (today)",  dot:"low"  };
-      if(score <= 24) return { key:"mid",  title:"Medium stress (today)", dot:"mid" };
-      return             { key:"high", title:"High stress (today)", dot:"high" };
-    }
-
-    function suggestionsFor(levelKey){
-      const base = [
-        { en: "Take a short break (2 minutes).", hu: "Tarts egy rövid szünetet (2 perc)." },
-        { en: "Drink water.", hu: "Igyál vizet." },
-        { en: "Breathe slowly for 30 seconds.", hu: "Lélegezz lassan 30 másodpercig." },
-        { en: "Talk to a friend or a teacher.", hu: "Beszélj egy baráttal vagy tanárral." },
-        { en: "Go for a short walk.", hu: "Menj egy rövid sétára." },
-        { en: "Put your phone away for 10 minutes.", hu: "Tedd félre a telefont 10 percre." }
-      ];
-
-      if(levelKey === "low"){
-        return [
-          base[0], base[3], base[4],
-          { en:"Keep your good habits: sleep and breaks.", hu:"Tartsd meg a jó szokásokat: alvás és szünetek." }
-        ];
-      }
-      if(levelKey === "mid"){
-        return [
-          base[0], base[1], base[2], base[3], base[5],
-          { en:"Plan one small task first (not everything).", hu:"Tervezd meg az első kis feladatot (ne mindent egyszerre)." }
-        ];
-      }
-      return [
-        base[2], base[3], base[0], base[1], base[4],
-        { en:"If you feel really bad, talk to an adult you trust.", hu:"Ha nagyon rosszul érzed magad, beszélj egy felnőttel, akiben bízol." }
-      ];
-    }
-
-    function makeRandomPrompt(){
-      const idx = Math.floor(Math.random() * RANDOM_PROMPTS.length);
-      state.lastRandomPrompt = RANDOM_PROMPTS[idx];
-      renderSide(); // only side needs update
-    }
-
-    // ----------------------------
-    // Render
-    // ----------------------------
-    function renderWelcome(){
-      const main = $("#main");
-      main.innerHTML = `
-        <h2>Welcome</h2>
-        <p class="muted" style="margin:0 0 10px; line-height:1.45;">
-          This is a simple classroom activity about
-          ${gloss("stress")} and feeling ${gloss("stressed")}.
-          It is for English practice only.
-        </p>
-
-        <div class="prompt-box">
-          <p class="p">Rule:</p>
-          <p class="hint" style="margin:6px 0 0;">
-            You can skip any question. Be kind. No judging.
-          </p>
+      <div class="card" style="margin: var(--space-4) auto 0; max-width: 760px; background: var(--surface-alt);">
+        <div class="muted small" style="margin-bottom: 8px;">Simple speaking <span class="hl" data-hu="segítség / támasz">help</span></div>
+        <div style="display:grid; gap:10px; text-align:left;">
+          <div>• I feel <span class="hl" data-hu="egy kicsit">a bit</span> stressed <span class="hl" data-hu="mert">because</span> …</div>
+          <div>• I feel stressed <span class="hl" data-hu="amikor">when</span> I …</div>
+          <div>• At school / at home, I worry about …</div>
         </div>
+      </div>
 
-        <div class="section-title">What you will do</div>
-        <ul class="clean">
-          <li>Answer 12 short questions.</li>
-          <li>Get a simple result: low / medium / high (today).</li>
-          <li>Get easy ideas to feel calmer + speaking prompts.</li>
-        </ul>
+      <div class="row" style="justify-content:center; margin-top: var(--space-4);">
+        <button class="btn ghost" id="btnBackToQuiz">Back to quiz</button>
+        <button class="btn primary" id="btnGoTips">What can you do?</button>
+      </div>
+    </div>
+  </section>
 
-        <div class="footer-actions">
-          <button class="btn primary" type="button" id="startBtnMain">Start the stress check</button>
-          <button class="btn" type="button" id="randomPromptBtnMain">Random speaking prompt</button>
+  <!-- ===== STRESS BUSTERS ===== -->
+  <section class="panel" id="panel-tips" aria-label="Stress busters">
+    <div class="between" style="margin-bottom: var(--space-3);">
+      <div>
+        <h2>Stress <span class="hl" data-hu="stresszoldó / stresszcsökkentő">busters</span></h2>
+        <div class="muted">Click a card to add it to your “Stress Buster Box”.</div>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="btnBackToResult">← Back to result</button>
+        <button class="btn warn" id="btnClearBox">Clear box</button>
+      </div>
+    </div>
+
+    <div class="grid grid-2" id="tipsGrid" style="margin-bottom: var(--space-4);"></div>
+
+    <div class="card" style="background: var(--surface-alt);">
+      <div class="between" style="margin-bottom: 8px;">
+        <div style="font-weight:700;">My Stress Buster Box</div>
+        <div class="pill">Selected: <strong id="selectedCount">0</strong></div>
+      </div>
+      <div class="chips" id="boxChips"></div>
+
+      <hr style="border:none;border-top:1px solid var(--border); margin: var(--space-3) 0;">
+
+      <div class="muted small" style="margin-bottom: 10px;">5 simple speaking structures</div>
+      <div class="grid" style="gap:10px;">
+        <div class="card">
+          I will try to … <span class="hl" data-hu="minden nap">every day</span>.
         </div>
-
-        <p class="fine" style="margin-top:12px;">
-          Teacher tip: Use pair work. Student A asks, Student B answers using full sentences.
-        </p>
-      `;
-
-      $("#startBtnMain").onclick = startQuiz;
-      $("#randomPromptBtnMain").onclick = makeRandomPrompt;
-    }
-
-    function renderQuiz(){
-      const q = QUESTIONS[state.i];
-      const main = $("#main");
-      const current = state.i + 1;
-      const total = QUESTIONS.length;
-      const pct = Math.round((current-1) / total * 100);
-
-      main.innerHTML = `
-        <h2>Stress check</h2>
-
-        <div class="qmeta">
-          <div>Question <span class="kbd">${current}</span> of <span class="kbd">${total}</span></div>
-          <div class="muted">Score so far: <span class="kbd">${state.score}</span></div>
+        <div class="card">
+          I can … <span class="hl" data-hu="iskola után">after school</span>.
         </div>
-
-        <div class="progress" aria-label="progress">
-          <div style="width:${pct}%"></div>
+        <div class="card">
+          I want to … <span class="hl" data-hu="mert">because</span> it helps me <span class="hl" data-hu="megnyugodni">calm down</span>.
         </div>
-
-        <div class="qa">
-          <div class="qtext">${glossInText(esc(q.q))}</div>
-
-          <div class="answers" id="answers"></div>
-
-          <div class="row" style="justify-content:space-between; margin-top:4px;">
-            <button class="btn small ghost" type="button" id="skipBtn">Skip</button>
-            <button class="btn small" type="button" id="backToWelcomeBtn">Back to welcome</button>
-          </div>
-
-          <p class="fine" style="margin:4px 0 0;">
-            Use full sentences if you can: “I feel …”, “I often …”, “I sometimes …”
-          </p>
+        <div class="card">
+          When I feel stressed, I will … .
         </div>
-      `;
-
-      const answersEl = $("#answers");
-      q.answers.forEach((a, idx)=>{
-        const btn = document.createElement("button");
-        btn.className = "btn row";
-        btn.type = "button";
-        btn.innerHTML = `
-          <span>${glossInText(esc(a.t))}</span>
-          <span class="tag">choose</span>
-        `;
-        btn.onclick = ()=>answerQuestion(idx);
-        answersEl.appendChild(btn);
-      });
-
-      $("#skipBtn").onclick = skipQuestion;
-      $("#backToWelcomeBtn").onclick = ()=>{ state.step="welcome"; render(); };
-    }
-
-    function renderResults(){
-      const main = $("#main");
-      const lvl = levelFromScore(state.score);
-      const sugg = suggestionsFor(lvl.key);
-
-      const maxScore = QUESTIONS.length * 3;
-      const pct = Math.round((state.score / maxScore) * 100);
-
-      main.innerHTML = `
-        <h2>Your result</h2>
-
-        <div class="level">
-          <div class="dot ${lvl.dot}" aria-hidden="true"></div>
-          <div>
-            <div style="font-weight:900; font-size:16px;">${esc(lvl.title)}</div>
-            <div class="muted" style="font-size:13px; margin-top:2px;">
-              Total score: <span class="kbd">${state.score}</span> / <span class="kbd">${maxScore}</span> (${pct}%)
-            </div>
-          </div>
+        <div class="card">
+          I will do it with my friend / my family.
         </div>
+      </div>
 
-        <div class="section-title">Simple ideas (not professional advice)</div>
-        <ul class="clean">
-          ${sugg.map(x=>`<li>${glossInText(esc(x.en))}${state.helpHU ? ` <span class="muted" style="font-size:12.5px;">(${esc(x.hu)})</span>` : ""}</li>`).join("")}
-        </ul>
+      <div class="muted small" style="margin-top: var(--space-3);">
+        Classroom idea: pair talk — “My top 2 tips are … because …”
+      </div>
+    </div>
+  </section>
+</div>
 
-        <div class="section-title">Speak!</div>
-        <div class="prompt-box">
-          <p class="p" id="resultPrompt">${esc(state.lastRandomPrompt || "Say 2 things that stress you, and 1 thing that helps you.")}</p>
-          <p class="hint">Use: “I feel stressed when I …” / “One small thing that helps me is …”</p>
-        </div>
+<script>
+/* =====================
+   DATA
+===================== */
+const QUIZ = [
+  { id:"q1", text:`I <span class="hl" data-hu="gyakran">often</span> feel tired.` },
+  { id:"q2", text:`I worry about school tests.` },
+  { id:"q3", text:`I <span class="hl" data-hu="túl sok">have too much</span> homework.` },
+  { id:"q4", text:`I sleep <span class="hl" data-hu="rosszul">badly</span>.` },
+  { id:"q5", text:`I feel <span class="hl" data-hu="ideges">nervous</span> in the morning.` },
+  { id:"q6", text:`I get angry <span class="hl" data-hu="könnyen">easily</span>.` },
+  { id:"q7", text:`I feel stressed <span class="hl" data-hu="amikor">when</span> I am late.` },
+  { id:"q8", text:`I cannot <span class="hl" data-hu="kikapcsolni / pihenni">relax</span> in the evening.` },
+  { id:"q9", text:`I think about problems <span class="hl" data-hu="sokat">a lot</span>.` },
+  { id:"q10", text:`My <span class="hl" data-hu="időbeosztás / napirend">schedule</span> is too busy.` },
+];
 
-        <div class="footer-actions">
-          <button class="btn primary" type="button" id="restartBtn">Try again</button>
-          <button class="btn" type="button" id="randomPromptBtnResults">New speaking prompt</button>
-        </div>
+const OPTIONS = [
+  { label:`<span class="hl" data-hu="soha">Never</span>`, value:0 },
+  { label:`<span class="hl" data-hu="néha">Sometimes</span>`, value:1 },
+  { label:`<span class="hl" data-hu="gyakran">Often</span>`, value:2 },
+  { label:`<span class="hl" data-hu="mindig">Always</span>`, value:3 },
+];
 
-        <p class="fine" style="margin-top:12px;">
-          Reminder: This is a classroom activity. If you feel really bad, talk to a trusted adult.
-        </p>
-      `;
+const TIPS = [
+  {
+    id:"t1",
+    title:`Take a short <span class="hl" data-hu="séta">walk</span>`,
+    meta:`5–10 minutes • outside or inside`,
+    why:`Walking helps your body slow down.`
+  },
+  {
+    id:"t2",
+    title:`Drink <span class="hl" data-hu="víz">water</span>`,
+    meta:`Simple reset • one glass`,
+    why:`Dehydration can feel like stress.`
+  },
+  {
+    id:"t3",
+    title:`Do <span class="hl" data-hu="mély">deep</span> breathing`,
+    meta:`In 30 seconds • 4 slow breaths`,
+    why:`Breathing can calm your body.`
+  },
+  {
+    id:"t4",
+    title:`Listen to <span class="hl" data-hu="nyugodt zene">calm music</span>`,
+    meta:`One song • headphones optional`,
+    why:`Music can change your mood.`
+  },
+  {
+    id:"t5",
+    title:`Write 3 <span class="hl" data-hu="feladat">tasks</span> for today`,
+    meta:`Small plan • less chaos`,
+    why:`A short plan can reduce worry.`
+  },
+  {
+    id:"t6",
+    title:`Talk to a friend`,
+    meta:`2 minutes • simple message`,
+    why:`Talking can make problems smaller.`
+  },
+  {
+    id:"t7",
+    title:`Take a “phone break”`,
+    meta:`10 minutes • no scrolling`,
+    why:`Less noise = more calm.`
+  },
+  {
+    id:"t8",
+    title:`Stretch your body`,
+    meta:`1 minute • neck / shoulders`,
+    why:`Stretching can release tension.`
+  },
+  {
+    id:"t9",
+    title:`Do something fun for 10 minutes`,
+    meta:`Game / drawing / hobby`,
+    why:`Fun can refill your energy.`
+  },
+  {
+    id:"t10",
+    title:`Go to bed 15 minutes earlier`,
+    meta:`Small change • big effect`,
+    why:`Better sleep helps with stress.`
+  }
+];
 
-      $("#restartBtn").onclick = startQuiz;
-      $("#randomPromptBtnResults").onclick = makeRandomPrompt;
-    }
+/* =====================
+   STATE
+===================== */
+const state = {
+  answers: Object.create(null),
+  selectedTips: []
+};
 
-    function renderSide(){
-      const frames = $("#frames");
-      frames.innerHTML = "";
-      SPEAKING_FRAMES.forEach(f=>{
-        const div = document.createElement("div");
-        div.className = "chip";
-        div.innerHTML = `
-          <div>
-            <strong>${esc(f.en)}</strong>
-            <div class="tiny">${state.helpHU ? esc(f.hu) : " "}</div>
-          </div>
-          <div class="tiny">say it</div>
-        `;
-        frames.appendChild(div);
-      });
+/* =====================
+   DOM
+===================== */
+const $ = (id)=>document.getElementById(id);
 
-      // Side start button context
-      const startSide = $("#startBtnSide");
-      startSide.textContent = (state.step === "quiz" || state.step === "results") ? "Restart" : "Start";
-      startSide.onclick = startQuiz;
+const panelQuiz = $("panel-quiz");
+const panelResult = $("panel-result");
+const panelTips = $("panel-tips");
 
-      $("#randomPromptBtnSide").onclick = makeRandomPrompt;
+const quizList = $("quizList");
+const progressFill = $("progressFill");
+const err = $("err");
 
-      // If there's a random prompt, show it as subtle “now” note in the last chip
-      if(state.lastRandomPrompt){
-        const last = document.createElement("div");
-        last.className = "chip";
-        last.innerHTML = `
-          <div>
-            <strong>Now:</strong>
-            <div class="tiny">${esc(state.lastRandomPrompt)}</div>
-          </div>
-          <div class="tiny">prompt</div>
-        `;
-        frames.appendChild(last);
-      }
-    }
+const modeLabel = $("modeLabel");
+const scorePill = $("scorePill");
 
-    function render(){
-      // Apply help mode to the whole page (shows glossary pills under words)
-      document.body.classList.toggle("help-on", state.helpHU);
+const btnFinish = $("btnFinish");
+const btnResetQuiz = $("btnResetQuiz");
 
-      if(state.step === "welcome") renderWelcome();
-      else if(state.step === "quiz") renderQuiz();
-      else renderResults();
+const finalScore = $("finalScore");
+const levelLabel = $("levelLabel");
 
-      renderSide();
-    }
+const btnBackToQuiz = $("btnBackToQuiz");
+const btnGoTips = $("btnGoTips");
 
-    // ----------------------------
-    // Events / Init
-    // ----------------------------
-    $("#resetBtnTop").onclick = resetAll;
+const tipsGrid = $("tipsGrid");
+const boxChips = $("boxChips");
+const selectedCount = $("selectedCount");
+const btnBackToResult = $("btnBackToResult");
+const btnClearBox = $("btnClearBox");
 
-    const helpSwitch = $("#helpSwitch");
-    helpSwitch.addEventListener("click", ()=> setHelpHU(!state.helpHU));
-    helpSwitch.addEventListener("keydown", (e)=>{
-      if(e.key === "Enter" || e.key === " "){
-        e.preventDefault();
-        setHelpHU(!state.helpHU);
-      }
+/* =====================
+   UI HELPERS
+===================== */
+function showPanel(which){
+  [panelQuiz, panelResult, panelTips].forEach(p=>p.classList.remove("active"));
+  which.classList.add("active");
+  if(which === panelQuiz) modeLabel.textContent = "Quiz";
+  if(which === panelResult) modeLabel.textContent = "Result";
+  if(which === panelTips) modeLabel.textContent = "Stress busters";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function showErr(msg){
+  err.textContent = msg;
+  err.style.display = "block";
+}
+function hideErr(){
+  err.style.display = "none";
+  err.textContent = "";
+}
+
+function answeredCount(){
+  return Object.keys(state.answers).length;
+}
+function updateProgress(){
+  const n = answeredCount();
+  const pct = Math.round((n / QUIZ.length) * 100);
+  progressFill.style.width = pct + "%";
+}
+
+function totalScore(){
+  return Object.values(state.answers).reduce((a,b)=>a + Number(b || 0), 0);
+}
+
+function updateScorePill(){
+  scorePill.textContent = String(totalScore());
+}
+
+function computeLevel(score){
+  // 0..30
+  if(score <= 9) return { label:"Low stress (today)", pill:"success" };
+  if(score <= 19) return { label:"Medium stress", pill:"warning" };
+  return { label:"High stress", pill:"error" };
+}
+
+function ensureAllAnswered(){
+  const missing = QUIZ.filter(q => !(q.id in state.answers)).map(q=>q.id);
+  return missing.length === 0;
+}
+
+/* =====================
+   RENDER: QUIZ
+===================== */
+function renderQuiz(){
+  quizList.innerHTML = "";
+  QUIZ.forEach((q, idx)=>{
+    const card = document.createElement("div");
+    card.className = "card q-card";
+    card.innerHTML = `
+      <div class="between">
+        <div class="q-text">${idx+1}. ${q.text}</div>
+        <span class="pill">+0…3</span>
+      </div>
+      <div class="options" role="radiogroup" aria-label="Question ${idx+1}">
+        ${OPTIONS.map(opt=>{
+          const checked = (state.answers[q.id] === opt.value);
+          return `
+            <label class="opt ${checked ? "selected" : ""}">
+              <input type="radio" name="${q.id}" value="${opt.value}" ${checked ? "checked" : ""} />
+              <span>${opt.label}</span>
+            </label>
+          `;
+        }).join("")}
+      </div>
+    `;
+    // Event delegation for radio change inside this card
+    card.addEventListener("change", (e)=>{
+      const t = e.target;
+      if(!t || t.name !== q.id) return;
+      state.answers[q.id] = Number(t.value);
+      // update selected class
+      card.querySelectorAll(".opt").forEach(lab=>lab.classList.remove("selected"));
+      t.closest(".opt")?.classList.add("selected");
+      hideErr();
+      updateProgress();
+      updateScorePill();
     });
+    quizList.appendChild(card);
+  });
 
-    // default: Hungarian help ON (useful for beginners)
-    setHelpHU(true);
-    render();
-  </script>
+  updateProgress();
+  updateScorePill();
+}
+
+/* =====================
+   RENDER: RESULTS
+===================== */
+function renderResult(){
+  const score = totalScore();
+  finalScore.textContent = String(score);
+
+  const lvl = computeLevel(score);
+  levelLabel.textContent = lvl.label;
+
+  // keep pill score synced (header)
+  updateScorePill();
+}
+
+/* =====================
+   RENDER: TIPS
+===================== */
+function renderTips(){
+  tipsGrid.innerHTML = "";
+  TIPS.forEach(t=>{
+    const isSelected = state.selectedTips.includes(t.id);
+    const card = document.createElement("div");
+    card.className = "card tip-card";
+    card.innerHTML = `
+      <div class="between">
+        <div class="tip-title">${t.title}</div>
+        <span class="pill">${isSelected ? "In box" : "Click to add"}</span>
+      </div>
+      <div class="tip-meta">${t.meta}</div>
+      <div class="muted">${t.why}</div>
+      <div class="tip-actions">
+        <button class="btn ${isSelected ? "ghost" : "primary"}" data-action="toggle">
+          ${isSelected ? "Remove from box" : "Add to my box"}
+        </button>
+      </div>
+    `;
+    card.querySelector('[data-action="toggle"]').addEventListener("click", (e)=>{
+      e.stopPropagation();
+      toggleTip(t.id);
+    });
+    // Card click also toggles
+    card.addEventListener("click", ()=>toggleTip(t.id));
+    tipsGrid.appendChild(card);
+  });
+
+  renderBox();
+}
+
+function toggleTip(id){
+  const i = state.selectedTips.indexOf(id);
+  if(i >= 0) state.selectedTips.splice(i, 1);
+  else state.selectedTips.push(id);
+
+  renderTips(); // re-render (simple & reliable)
+}
+
+function renderBox(){
+  const selected = state.selectedTips.map(id => TIPS.find(t=>t.id===id)).filter(Boolean);
+  selectedCount.textContent = String(selected.length);
+  boxChips.innerHTML = "";
+
+  if(selected.length === 0){
+    const empty = document.createElement("div");
+    empty.className = "muted";
+    empty.textContent = "Your box is empty. Click a tip above.";
+    boxChips.appendChild(empty);
+    return;
+  }
+
+  selected.forEach(t=>{
+    const chip = document.createElement("div");
+    chip.className = "chip";
+    chip.innerHTML = `
+      <span>${stripHtml(t.title)}</span>
+      <button title="Remove">×</button>
+    `;
+    chip.querySelector("button").addEventListener("click", ()=>{
+      toggleTip(t.id);
+    });
+    boxChips.appendChild(chip);
+  });
+}
+
+function stripHtml(s){
+  const div = document.createElement("div");
+  div.innerHTML = s;
+  return (div.textContent || div.innerText || "").trim();
+}
+
+/* =====================
+   ACTIONS
+===================== */
+btnResetQuiz.addEventListener("click", ()=>{
+  state.answers = Object.create(null);
+  hideErr();
+  renderQuiz();
+});
+
+btnFinish.addEventListener("click", ()=>{
+  hideErr();
+  if(!ensureAllAnswered()){
+    showErr("Please answer all questions first.");
+    return;
+  }
+  renderResult();
+  showPanel(panelResult);
+});
+
+btnBackToQuiz.addEventListener("click", ()=>{
+  showPanel(panelQuiz);
+});
+
+btnGoTips.addEventListener("click", ()=>{
+  renderTips();
+  showPanel(panelTips);
+});
+
+btnBackToResult.addEventListener("click", ()=>{
+  renderResult();
+  showPanel(panelResult);
+});
+
+btnClearBox.addEventListener("click", ()=>{
+  state.selectedTips = [];
+  renderTips();
+});
+
+/* =====================
+   INIT
+===================== */
+renderQuiz();
+</script>
 </body>
 </html>
